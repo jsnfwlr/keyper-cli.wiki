@@ -28,7 +28,7 @@ Example Scenarios:
 > OpenSSH deprecates an encryption algorithm for generating keys. A change is made to the `keyper keys new` command so that when you generate a key with that algorithm, you are warned that OpenSSH is deprecating that algorithm and support for it will be removed from Keyper CLI in the future. The addition of this message does not break compatibility.
 
 ## Preview Iterations
-Ahead of the stable release of either major or minor versions, one or more alpha or beta preview iterations will be released.  These previews are intended for use by savvy users who use Keyper CLI for it's convenience (rather than as the only way they can achieve what it does) and have robust backup and restoration processes in place for their Keyper Server and own SSH keys and certificates.  The purpose of these previews is to solicit external feedback on the addition of new features and updates from experienced users ahead of a release to the general user base.
+Ahead of the stable release of either major or minor versions, one or more alpha or beta preview iterations will be released.  These previews are intended for use by savvy users who use Keyper CLI for it's convenience (rather than as the only way they can achieve what it does) and have robust backup and restoration processes in place for their Keyper Server and own SSH keys and certificates.  The purpose of these previews is to solicit external feedback on the addition of new features and updates from experienced users ahead of a release to the general user base.  These Preview releases will be tagged from the short-lived `release`-branches created ahead of a stable release.
 
 # Supported Versions
 Supporting numerous stable branches is mentally taxing and time consuming, so this project places limits on how far back bug fixes will be ported.  At present, a maximum of three stable versions (including the latest current version) dating back a maximum of 12 months will be supported.
@@ -48,13 +48,13 @@ Example Scenarios:
 This is the branch from which releases to the current stable version will be made.
 
 ### `next` branch
-This is the branch where bug-fixes and new features slated for release in the new stable version are integrated.
+This is the branch where bug-fixes and new features slated for release in the new stable version are integrated.  Immediately after a release of the current stable version is made (a pull request results in a merge in to the `main` branch) this `next` branch will be rebased on to the `main` branch to ensure the 
 
 ### `stable-v<major-version>` branches
 These are the branches where bug-fixes slated for release in previous stable versions are integrated.
 
 ## Individual Work in Progress branches
-The commits on these branches should have messages prefixed with an issue number so that they can be easily cherry-picked in to a short-lived release-branches to be merged in to the `main` branch and back ported to the `stable-v<major-version>` branches.
+The commits on these branches should have messages prefixed with an issue number so that after they have been squash-merged into the `next` branch, they can be easily cherry-picked into short-lived `release`-branches to be merged in to the `main` branch.
 
 ### `feat/<issue#>-<feature-description>`
 These branches contain new features to be added to the latest stable version.
